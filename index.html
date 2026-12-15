@@ -1,1 +1,768 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ramuchit D Vishwakarma | Interior Design Mumbai</title>
+
+<meta name="description" content="Premium Interior Design, Modular Kitchen, Furniture, Wardrobe and Carpenter Work in Mumbai. Contact Ramuchit D Vishwakarma.">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #333;
+  line-height: 1.6;
+}
+
+header {
+  background: #222;
+  color: white;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+  color: #d6ad60;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #d6ad60;
+}
+
+.hero {
+  min-height: 470px;
+  background:
+    linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.65)),
+    url("images/living-room-interior.webp") center/cover;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 22px;
+}
+
+.btn {
+  display: inline-block;
+  background: #c49b52;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 5px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.btn:hover {
+  background: #a77e38;
+}
+
+section {
+  padding: 55px 6%;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.heading h2 {
+  font-size: 30px;
+  color: #222;
+  margin-bottom: 8px;
+}
+
+.heading p {
+  color: #666;
+}
+
+.about {
+  text-align: center;
+  max-width: 900px;
+  margin: auto;
+}
+
+.about p {
+  margin-bottom: 12px;
+}
+
+.services {
+  background: #f5f5f5;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.service {
+  background: white;
+  padding: 25px;
+  text-align: center;
+  border-radius: 8px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+
+.service h3 {
+  color: #b18a45;
+  margin-bottom: 10px;
+}
+
+.projects {
+  background: white;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.project {
+  position: relative;
+  overflow: hidden;
+  background: white;
+  border-radius: 7px;
+  height: 250px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.12);
+}
+
+.project img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s ease;
+}
+
+.project:hover img {
+  transform: scale(1.06);
+}
+
+.project-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 15px;
+  background: rgba(0,0,0,.82);
+  color: white;
+  transform: translateY(100%);
+  transition: transform .4s ease;
+}
+
+.project:hover .project-info,
+.project:focus-within .project-info {
+  transform: translateY(0);
+}
+
+.project-info h3 {
+  color: white;
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.project-info p {
+  color: white;
+  font-size: 14px;
+}
+
+/* BEFORE AND AFTER SLIDER */
+
+.before-after {
+  background: #f5f5f5;
+}
+
+.comparison {
+  position: relative;
+  max-width: 850px;
+  height: 380px;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 10px;
+  user-select: none;
+}
+
+.comparison img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.compare-after {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 50%);
+}
+
+.compare-before {
+  position: absolute;
+  inset: 0;
+}
+
+.compare-label {
+  position: absolute;
+  top: 15px;
+  padding: 8px 14px;
+  background: #c49b52;
+  color: white;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+.before-label {
+  left: 15px;
+}
+
+.after-label {
+  right: 15px;
+}
+
+.compare-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.slider-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  background: white;
+  pointer-events: none;
+}
+
+.slider-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: white;
+  color: #333;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+/* REVIEWS */
+
+.reviews {
+  background: white;
+}
+
+.review-box {
+  max-width: 650px;
+  margin: auto;
+  background: #f5f5f5;
+  padding: 25px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.review-box p {
+  margin-bottom: 15px;
+}
+
+/* CONTACT */
+
+.contact {
+  background: #f5f5f5;
+}
+
+.contact-box {
+  max-width: 650px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+
+.contact-box input,
+.contact-box textarea,
+.review-box textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 15px;
+}
+
+.contact-box textarea,
+.review-box textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.contact-box label,
+.review-box label {
+  display: block;
+  text-align: left;
+  font-weight: bold;
+}
+
+/* FLOATING WHATSAPP */
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 22px;
+  right: 20px;
+  z-index: 999;
+  background: #25D366;
+  color: white;
+  padding: 13px 18px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 3px 12px rgba(0,0,0,.25);
+}
+
+.whatsapp-float:hover {
+  background: #1da851;
+}
+
+/* FOOTER */
+
+footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+}
+
+footer p {
+  margin: 5px;
+}
+
+footer a {
+  color: #d6ad60;
+  text-decoration: none;
+}
+
+@media(max-width: 650px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .heading h2 {
+    font-size: 25px;
+  }
+
+  .comparison {
+    height: 260px;
+  }
+
+  .whatsapp-float {
+    right: 12px;
+    bottom: 15px;
+    font-size: 13px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+  <div class="logo">RAMUCHIT D VISHWAKARMA</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Gallery</a>
+    <a href="#before-after">Before & After</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+  <h1>Interior Design & Furniture Work</h1>
+  <p>Beautiful Homes | Modern Kitchens | Premium Furniture</p>
+  <a class="btn" href="#contact">Get In Touch</a>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <div class="heading">
+    <h2>About Us</h2>
+    <p>Welcome to Ramuchit D Vishwakarma</p>
+  </div>
+
+  <div class="about">
+    <p>
+      We provide Interior Design, Modular Kitchen, Wardrobe,
+      Wall Unit, Furniture and Carpenter Work in Mumbai.
+    </p>
+    <p>
+      Our focus is on functional designs, quality workmanship
+      and beautiful spaces for homes and offices.
+    </p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+  <div class="heading">
+    <h2>Our Services</h2>
+    <p>Interior and Furniture Solutions</p>
+  </div>
+
+  <div class="service-grid">
+    <div class="service">
+      <h3>Modular Kitchen</h3>
+      <p>Modern kitchens with smart storage solutions.</p>
+    </div>
+
+    <div class="service">
+      <h3>Wardrobe Design</h3>
+      <p>Elegant wardrobes and organized storage.</p>
+    </div>
+
+    <div class="service">
+      <h3>TV Wall Unit</h3>
+      <p>Stylish TV units and wall furniture.</p>
+    </div>
+
+    <div class="service">
+      <h3>Living Room</h3>
+      <p>Beautiful living spaces and furniture.</p>
+    </div>
+
+    <div class="service">
+      <h3>Carpenter Work</h3>
+      <p>Custom furniture and carpentry solutions.</p>
+    </div>
+
+    <div class="service">
+      <h3>Interior Design</h3>
+      <p>Practical and attractive interior solutions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+
+<section class="projects" id="projects">
+  <div class="heading">
+    <h2>Our Design Gallery</h2>
+    <p>Explore Our Interior & Furniture Projects in Mumbai</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="project">
+      <img src="images/wall-unit-design.webp" alt="Wall Unit Design">
+      <div class="project-info">
+        <h3>Wall Unit Design</h3>
+        <p>Stylish TV units and modern wall furniture.</p>
+      </div>
+    </div>
+
+    <div class="project">
+      <img src="images/wardrobe-design.webp" alt="Modern Wardrobe">
+      <div class="project-info">
+        <h3>Modern Wardrobe</h3>
+        <p>Smart storage with elegant wardrobe designs.</p>
+      </div>
+    </div>
+
+    <div class="project">
+      <img src="images/walk-in-wardrobe.webp" alt="Walk-in Wardrobe">
+      <div class="project-info">
+        <h3>Walk-in Wardrobe</h3>
+        <p>Premium wardrobe spaces with organized storage.</p>
+      </div>
+    </div>
+
+    <div class="project">
+      <img src="images/living-room-interior.webp" alt="Living Room">
+      <div class="project-info">
+        <h3>Living Room Interior</h3>
+        <p>Beautiful living spaces with modern furniture.</p>
+      </div>
+    </div>
+
+    <div class="project">
+      <img src="images/modular-kitchen.webp" alt="Modular Kitchen">
+      <div class="project-info">
+        <h3>Modular Kitchen</h3>
+        <p>Functional kitchens with smart storage solutions.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BEFORE AND AFTER -->
+
+<section class="before-after" id="before-after">
+  <div class="heading">
+    <h2>Before & After</h2>
+    <p>Move the slider to compare interior designs</p>
+  </div>
+
+  <div class="comparison" id="comparison">
+    <div class="compare-before">
+      <img
+        src="images/living-room-interior.webp"
+        alt="Before interior design">
+    </div>
+
+    <div class="compare-after" id="compareAfter">
+      <img
+        src="images/wall-unit-design.webp"
+        alt="After interior design">
+    </div>
+
+    <span class="compare-label before-label">BEFORE</span>
+    <span class="compare-label after-label">AFTER</span>
+
+    <div class="slider-line" id="sliderLine">
+      <div class="slider-handle">↔</div>
+    </div>
+
+    <input
+      class="compare-range"
+      id="compareRange"
+      type="range"
+      min="0"
+      max="100"
+      value="50"
+      aria-label="Move to compare before and after images">
+  </div>
+
+  <p style="text-align:center;margin-top:15px;color:#666;">
+    Demo comparison: Replace these images with photos of the same project.
+  </p>
+</section>
+
+<!-- REVIEWS -->
+
+<section class="reviews" id="reviews">
+  <div class="heading">
+    <h2>Customer Reviews</h2>
+    <p>Your feedback is valuable to us</p>
+  </div>
+
+  <div class="review-box">
+    <p>
+      Have you worked with us? Share your genuine experience
+      and help others learn about our services.
+    </p>
+
+    <form onsubmit="sendReview(event)">
+      <label for="reviewName">Your Name</label>
+      <input
+        id="reviewName"
+        type="text"
+        placeholder="Enter your name"
+        required>
+
+      <label for="reviewMessage">Your Review</label>
+      <textarea
+        id="reviewMessage"
+        placeholder="Write your feedback"
+        required></textarea>
+
+      <button class="btn" type="submit">Send Review on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+  <div class="heading">
+    <h2>Contact Us</h2>
+    <p>Let's discuss your interior design project</p>
+  </div>
+
+  <div class="contact-box">
+    <form onsubmit="sendEnquiry(event)">
+
+      <label for="customerName">Your Name</label>
+      <input
+        id="customerName"
+        type="text"
+        placeholder="Enter your name"
+        required>
+
+      <label for="customerPhone">Phone Number</label>
+      <input
+        id="customerPhone"
+        type="tel"
+        placeholder="Enter your phone number"
+        required>
+
+      <label for="customerService">Required Service</label>
+      <input
+        id="customerService"
+        type="text"
+        placeholder="Kitchen, Wardrobe, Furniture etc."
+        required>
+
+      <label for="customerMessage">Your Message</label>
+      <textarea
+        id="customerMessage"
+        placeholder="Tell us about your project"></textarea>
+
+      <button class="btn" type="submit">Send Enquiry on WhatsApp</button>
+    </form>
+
+    <div style="margin-top:25px;text-align:center;">
+      <p><strong>RAMUCHIT D VISHWAKARMA</strong></p>
+      <p>Mumbai, Maharashtra</p>
+      <p>Phone: 9819427834</p>
+      <p>
+        <a href="tel:+919819427834">Call Us</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <p><strong>RAMUCHIT D VISHWAKARMA</strong></p>
+  <p>Interior Design | Furniture | Carpenter Work</p>
+  <p>Mumbai, Maharashtra</p>
+  <p>Phone: 9819427834</p>
+  <p>© 2026 All Rights Reserved.</p>
+</footer>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+
+<a
+  class="whatsapp-float"
+  href="https://wa.me/919819427834?text=Hello%2C%20I%20want%20to%20know%20about%20your%20interior%20design%20services."
+  target="_blank"
+  rel="noopener"
+  aria-label="Contact us on WhatsApp">
+  WhatsApp
+</a>
+
+<!-- JAVASCRIPT -->
+
+<script>
+function sendEnquiry(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const service = document.getElementById("customerService").value.trim();
+  const message = document.getElementById("customerMessage").value.trim();
+
+  const text =
+    "Hello, I want to enquire about your services.%0A" +
+    "Name: " + encodeURIComponent(name) + "%0A" +
+    "Phone: " + encodeURIComponent(phone) + "%0A" +
+    "Service: " + encodeURIComponent(service) + "%0A" +
+    "Message: " + encodeURIComponent(message);
+
+  window.open("https://wa.me/919819427834?text=" + text, "_blank");
+}
+
+function sendReview(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("reviewName").value.trim();
+  const review = document.getElementById("reviewMessage").value.trim();
+
+  const text =
+    "Customer Feedback%0A" +
+    "Name: " + encodeURIComponent(name) + "%0A" +
+    "Review: " + encodeURIComponent(review);
+
+  window.open("https://wa.me/919819427834?text=" + text, "_blank");
+}
+
+/* BEFORE AFTER SLIDER */
+
+const compareRange = document.getElementById("compareRange");
+const compareAfter = document.getElementById("compareAfter");
+const sliderLine = document.getElementById("sliderLine");
+
+compareRange.addEventListener("input", function() {
+  const value = this.value;
+
+  compareAfter.style.clipPath =
+    "inset(0 0 0 " + value + "%)";
+
+  sliderLine.style.left = value + "%";
+});
+</script>
+
+</body>
+</html>
