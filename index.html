@@ -356,4 +356,36 @@ footer {
 </footer>
 
 </body>
+  
+<!-- Image Lightbox -->
+<div id="imageLightbox" style="display:none;position:fixed;z-index:9999;inset:0;background:rgba(0,0,0,0.92);align-items:center;justify-content:center;padding:20px;" onclick="closeLightbox()">
+
+  <span style="position:absolute;top:20px;right:30px;color:white;font-size:40px;cursor:pointer;">&times;</span>
+
+  <img id="lightboxImage" src="" alt="Project Image" style="max-width:95%;max-height:90vh;object-fit:contain;border-radius:5px;" onclick="event.stopPropagation()">
+
+</div>
+
+<script>
+document.querySelectorAll('.project img').forEach(function(img) {
+  img.style.cursor = 'zoom-in';
+
+  img.addEventListener('click', function() {
+    document.getElementById('lightboxImage').src = img.src;
+    document.getElementById('imageLightbox').style.display = 'flex';
+  });
+});
+
+function closeLightbox() {
+  document.getElementById('imageLightbox').style.display = 'none';
+  document.getElementById('lightboxImage').src = '';
+}
+
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    closeLightbox();
+  }
+});
+</script>
+
 </html>
