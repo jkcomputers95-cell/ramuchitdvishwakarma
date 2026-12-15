@@ -374,6 +374,7 @@ footer {
   </div>
 </section>
 
+
 <section class="contact" id="contact">
   <div class="heading">
     <h2 style="color:white">Let's Discuss Your Project</h2>
@@ -384,17 +385,41 @@ footer {
   <p>Location: Mumbai, Maharashtra</p>
   <p>Phone: 9819427834</p>
 
-  <a class="btn" href="tel:9819427834">Call Us</a>
+  <form onsubmit="sendEnquiry(event)" style="max-width:500px;margin:25px auto;text-align:left;">
 
-  <a class="btn"
-  href="https://wa.me/919819427834?text=Hello%2C%20I%20need%20interior%20design%20services."
-  target="_blank" rel="noopener">
-  WhatsApp Us
-  </a>
+    <input type="text" id="customerName" placeholder="Your Name" required
+    style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box;">
+
+    <input type="tel" id="customerPhone" placeholder="Your Mobile Number" required
+    pattern="[0-9]{10}" maxlength="10"
+    style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box;">
+
+    <textarea id="customerWork" placeholder="Tell us about your requirement (Kitchen, Wardrobe, Interior etc.)" required
+    style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box;height:110px;"></textarea>
+
+    <button type="submit" class="btn">Submit Enquiry on WhatsApp</button>
+  </form>
+
+  <a class="btn" href="tel:9819427834">Call Us</a>
 </section>
 
-<footer>
-  © 2026 Ramuchit D Vishwakarma. All Rights Reserved.
+<script>
+function sendEnquiry(event) {
+  event.preventDefault();
+
+  var name = document.getElementById("customerName").value;
+  var phone = document.getElementById("customerPhone").value;
+  var work = document.getElementById("customerWork").value;
+
+  var message = "New Customer Enquiry%0A" +
+    "Name: " + encodeURIComponent(name) + "%0A" +
+    "Mobile: " + encodeURIComponent(phone) + "%0A" +
+    "Requirement: " + encodeURIComponent(work);
+
+  window.open("https://wa.me/919819427834?text=" + message, "_blank");
+}
+</script>
+
 </footer>
 
 </body>
