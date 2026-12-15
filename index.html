@@ -541,6 +541,34 @@ document.addEventListener('keydown', function(event) {
     </div>
 
   </div>
+  
+<div class="review-form">
+  <h3>Write Your Review</h3>
+  <p>Share Your Experience With Us</p>
+
+  <form onsubmit="sendReview(event)">
+    <input type="text" id="reviewName"
+      placeholder="Your Name" required>
+
+    <select id="reviewRating" required>
+      <option value="">Select Star Rating</option>
+      <option value="5 Stars">★★★★★ - Excellent</option>
+      <option value="4 Stars">★★★★ - Very Good</option>
+      <option value="3 Stars">★★★ - Good</option>
+      <option value="2 Stars">★★ - Average</option>
+      <option value="1 Star">★ - Needs Improvement</option>
+    </select>
+
+    <textarea id="reviewMessage"
+      placeholder="Write your experience..."
+      required></textarea>
+
+    <button type="submit" class="btn">
+      Submit Review on WhatsApp
+    </button>
+  </form>
+</div>
+
 </section>
 
 <footer style="background:#111;color:white;text-align:center;padding:20px;">
