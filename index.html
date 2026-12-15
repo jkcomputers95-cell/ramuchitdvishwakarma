@@ -10,6 +10,8 @@
 <meta name="description" content="Premium Interior Design, Modular Kitchen, Furniture and Carpenter Work in Mumbai. Contact Ramuchit D Vishwakarma.">
 
 <style>
+
+/* GENERAL */
 * {
   margin: 0;
   padding: 0;
@@ -23,6 +25,7 @@ body {
   line-height: 1.6;
 }
 
+/* HEADER */
 header {
   background: #171717;
   color: white;
@@ -40,7 +43,6 @@ header {
   color: #d6b477;
 }
 
-
 nav a {
   color: white;
   text-decoration: none;
@@ -53,16 +55,10 @@ nav a {
 }
 
 nav a:hover {
-  
-nav a:hover {
-  color: #d6b477 !important;
-  cursor: pointer;
+  color: #d6b477;
 }
 
-}
-
-}
-
+/* HERO */
 .hero {
   min-height: 520px;
   background:
@@ -98,6 +94,8 @@ nav a:hover {
   border-radius: 4px;
   font-weight: bold;
   margin: 5px;
+  border: none;
+  cursor: pointer;
 }
 
 .btn.dark {
@@ -105,6 +103,7 @@ nav a:hover {
   color: white;
 }
 
+/* COMMON SECTIONS */
 section {
   padding: 65px 8%;
 }
@@ -123,6 +122,7 @@ section {
   color: #777;
 }
 
+/* ABOUT */
 .about {
   background: #f7f5f0;
   text-align: center;
@@ -134,33 +134,25 @@ section {
   color: #555;
 }
 
+/* GRID */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
   gap: 22px;
 }
 
+/* SERVICES */
 .service {
   background: #fafafa;
   border: 1px solid #eee;
   padding-bottom: 18px;
 }
 
-.service img,
-.project img {
-  
-.project img {
+.service img {
   width: 100%;
   height: 210px;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s ease;
-}
-
-.project:hover img {
-  transform: scale(1.06);
-}
-
 }
 
 .service h3,
@@ -173,16 +165,18 @@ section {
   font-size: 14px;
 }
 
+/* PROJECT GALLERY */
 .projects {
   background: #f7f5f0;
 }
 
 .project {
+  position: relative;
   overflow: hidden;
   background: white;
   border-radius: 5px;
+  height: 250px;
 }
-
 
 .project img {
   width: 100%;
@@ -196,29 +190,36 @@ section {
   transform: scale(1.06);
 }
 
+/* IMAGE HOVER CAPTION */
+.project-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 15px;
+  background: rgba(0,0,0,0.80);
+  transform: translateY(100%);
+  transition: transform 0.4s ease;
 }
 
-.service h3, {
-  padding: 12px;
+.project:hover .project-info,
+.project:focus-within .project-info {
+  transform: translateY(0);
 }
 
-
-.project-info
-
-.project:hover .project-info h3,
-.project:hover .project-info p {
-  color: #222;
+.project-info h3 {
+  color: white;
+  font-size: 19px;
+  margin-bottom: 6px;
 }
 
-/* Customer Reviews */
-.reviews {
-  padding: 60px 20px;
-  background: #f5f5f5;
-  text-align: center;
+.project-info p {
+  color: white;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
-
-/* Customer Reviews */
+/* CUSTOMER REVIEWS */
 .reviews {
   padding: 60px 20px;
   background: #f5f5f5;
@@ -238,7 +239,7 @@ section {
 
 .review-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
   gap: 25px;
   max-width: 1100px;
   margin: auto;
@@ -268,7 +269,12 @@ section {
   margin-bottom: 5px;
 }
 
-/* Review Form Design */
+.review-card span {
+  color: #888;
+  font-size: 14px;
+}
+
+/* REVIEW FORM */
 .review-form {
   max-width: 550px;
   margin: 45px auto 0;
@@ -310,20 +316,9 @@ section {
 .review-form button {
   width: 100%;
   margin-top: 12px;
-  cursor: pointer;
 }
 
-.review-card span {
-  color: #888;
-  font-size: 14px;
-}
-
-.project-info p {
-  color: #777;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
+/* CONTACT */
 .contact {
   text-align: center;
   background: #191919;
@@ -334,6 +329,28 @@ section {
   margin: 10px;
 }
 
+.contact form {
+  max-width: 500px;
+  margin: 25px auto;
+  text-align: left;
+}
+
+.contact input,
+.contact textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  box-sizing: border-box;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 15px;
+}
+
+.contact textarea {
+  height: 110px;
+}
+
+/* FOOTER */
 footer {
   background: #101010;
   color: #aaa;
@@ -342,6 +359,35 @@ footer {
   font-size: 13px;
 }
 
+/* LIGHTBOX */
+#imageLightbox {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+#lightboxImage {
+  max-width: 95%;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: white;
+  font-size: 40px;
+  cursor: pointer;
+}
+
+/* MOBILE RESPONSIVE */
 @media(max-width:650px) {
   header {
     justify-content: center;
@@ -366,25 +412,27 @@ footer {
     padding: 48px 6%;
   }
 }
+
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
 <header>
   <div class="logo">RAMUCHIT D VISHWAKARMA</div>
 
-    
-<nav>
-  <a href="#home">Home</a>
-  <a href="#about">About</a>
-  <a href="#services">Services</a>
-  <a href="#projects">Gallery</a>
-  <a href="#reviews">Reviews</a>
-  <a href="#contact">Contact</a>
-
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Gallery</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
+<!-- HOME -->
 <div class="hero" id="home">
   <div>
     <p>DESIGN • QUALITY • CRAFTSMANSHIP</p>
@@ -395,6 +443,7 @@ footer {
   </div>
 </div>
 
+<!-- ABOUT -->
 <section class="about" id="about">
   <div class="heading">
     <h2>About Our Work</h2>
@@ -409,6 +458,7 @@ footer {
   </p>
 </section>
 
+<!-- SERVICES -->
 <section id="services">
   <div class="heading">
     <h2>Our Services</h2>
@@ -456,9 +506,7 @@ footer {
   </div>
 </section>
 
-<section class="projects" id="projects">
-  <div class="heading">
-    
+<!-- PROJECT GALLERY -->
 <section class="projects" id="projects">
 
   <div class="heading">
@@ -469,24 +517,6 @@ footer {
   <div class="grid">
 
     <div class="project">
-      
-.project {
-  position: relative;
-}
-
-.project-info {
-  transition: all 0.4s ease;
-}
-
-.project:hover .project-info {
-  background: #d6b477;
-}
-
-.project:hover .project-info h3,
-.project:hover .project-info p {
-  color: #222;
-}
-
       <img src="https://jkcomputers95-cell.github.io/ramuchitdvishwakarma/images/wall-unit-design.webp" alt="Wall Unit Design">
       <div class="project-info">
         <h3>Wall Unit Design</h3>
@@ -529,13 +559,73 @@ footer {
   </div>
 </section>
 
+<!-- CUSTOMER REVIEWS -->
+<section class="reviews" id="reviews">
+
+  <div class="heading">
+    <h2>Customer Reviews</h2>
+    <p>What Our Customers Say About Us</p>
+  </div>
+
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>Share your experience about our interior and furniture work.</p>
+      <h3>Customer Feedback</h3>
+      <span>Interior Design</span>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>Share your experience about our wardrobe design work.</p>
+      <h3>Customer Feedback</h3>
+      <span>Wardrobe Design</span>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>Share your experience about our modular kitchen work.</p>
+      <h3>Customer Feedback</h3>
+      <span>Modular Kitchen</span>
     </div>
 
   </div>
+
+  <div class="review-form">
+    <h3>Write Your Review</h3>
+    <p>Share Your Experience With Us</p>
+
+    <form onsubmit="sendReview(event)">
+
+      <input type="text" id="reviewName"
+        placeholder="Your Name" required>
+
+      <select id="reviewRating" required>
+        <option value="">Select Star Rating</option>
+        <option value="5 Stars">★★★★★ - Excellent</option>
+        <option value="4 Stars">★★★★ - Very Good</option>
+        <option value="3 Stars">★★★ - Good</option>
+        <option value="2 Stars">★★ - Average</option>
+        <option value="1 Star">★ - Needs Improvement</option>
+      </select>
+
+      <textarea id="reviewMessage"
+        placeholder="Write your experience..."
+        required></textarea>
+
+      <button type="submit" class="btn">
+        Submit Review on WhatsApp
+      </button>
+
+    </form>
+  </div>
+
 </section>
 
-
+<!-- CONTACT -->
 <section class="contact" id="contact">
+
   <div class="heading">
     <h2 style="color:white">Let's Discuss Your Project</h2>
     <p style="color:#ddd">Contact us for your interior and furniture requirements.</p>
@@ -545,25 +635,50 @@ footer {
   <p>Location: Mumbai, Maharashtra</p>
   <p>Phone: 9819427834</p>
 
-  <form onsubmit="sendEnquiry(event)" style="max-width:500px;margin:25px auto;text-align:left;">
+  <form onsubmit="sendEnquiry(event)">
 
-    <input type="text" id="customerName" placeholder="Your Name" required
-    style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box;">
+    <input type="text" id="customerName"
+      placeholder="Your Name" required>
 
-    <input type="tel" id="customerPhone" placeholder="Your Mobile Number" required
-    pattern="[0-9]{10}" maxlength="10"
-    style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box;">
+    <input type="tel" id="customerPhone"
+      placeholder="Your Mobile Number"
+      pattern="[0-9]{10}" maxlength="10" required>
 
-    <textarea id="customerWork" placeholder="Tell us about your requirement (Kitchen, Wardrobe, Interior etc.)" required
-    style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box;height:110px;"></textarea>
+    <textarea id="customerWork"
+      placeholder="Tell us about your requirement (Kitchen, Wardrobe, Interior etc.)"
+      required></textarea>
 
-    <button type="submit" class="btn">Submit Enquiry on WhatsApp</button>
+    <button type="submit" class="btn">
+      Submit Enquiry on WhatsApp
+    </button>
+
   </form>
 
   <a class="btn" href="tel:9819427834">Call Us</a>
+
 </section>
 
+<!-- FOOTER -->
+<footer>
+  © 2026 Ramuchit D Vishwakarma. All Rights Reserved.
+  <p>Mumbai, Maharashtra | Phone: 9819427834</p>
+</footer>
+
+<!-- IMAGE LIGHTBOX -->
+<div id="imageLightbox" onclick="closeLightbox()">
+
+  <span class="lightbox-close">&times;</span>
+
+  <img id="lightboxImage"
+    src=""
+    alt="Project Image"
+    onclick="event.stopPropagation()">
+
+</div>
+
+<!-- JAVASCRIPT -->
 <script>
+
 function sendEnquiry(event) {
   event.preventDefault();
 
@@ -576,9 +691,12 @@ function sendEnquiry(event) {
     "Mobile: " + encodeURIComponent(phone) + "%0A" +
     "Requirement: " + encodeURIComponent(work);
 
-  window.open("https://wa.me/919819427834?text=" + message, "_blank");
+  window.open(
+    "https://wa.me/919819427834?text=" + message,
+    "_blank"
+  );
 }
-  
+
 function sendReview(event) {
   event.preventDefault();
 
@@ -597,109 +715,38 @@ function sendReview(event) {
   );
 }
 
-</script>
+/* IMAGE LIGHTBOX */
+document.querySelectorAll(".project img").forEach(function(img) {
 
-</footer>
+  img.style.cursor = "zoom-in";
 
-</body>
-  
-<!-- Image Lightbox -->
-<div id="imageLightbox" style="display:none;position:fixed;z-index:9999;inset:0;background:rgba(0,0,0,0.92);align-items:center;justify-content:center;padding:20px;" onclick="closeLightbox()">
+  img.addEventListener("click", function() {
 
-  <span style="position:absolute;top:20px;right:30px;color:white;font-size:40px;cursor:pointer;">&times;</span>
+    document.getElementById("lightboxImage").src = img.src;
 
-  <img id="lightboxImage" src="" alt="Project Image" style="max-width:95%;max-height:90vh;object-fit:contain;border-radius:5px;" onclick="event.stopPropagation()">
+    document.getElementById("imageLightbox").style.display = "flex";
 
-</div>
-
-<script>
-document.querySelectorAll('.project img').forEach(function(img) {
-  img.style.cursor = 'zoom-in';
-
-  img.addEventListener('click', function() {
-    document.getElementById('lightboxImage').src = img.src;
-    document.getElementById('imageLightbox').style.display = 'flex';
   });
+
 });
 
 function closeLightbox() {
-  document.getElementById('imageLightbox').style.display = 'none';
-  document.getElementById('lightboxImage').src = '';
+
+  document.getElementById("imageLightbox").style.display = "none";
+
+  document.getElementById("lightboxImage").src = "";
+
 }
 
-document.addEventListener('keydown', function(event) {
-  if (event.key === 'Escape') {
+document.addEventListener("keydown", function(event) {
+
+  if (event.key === "Escape") {
     closeLightbox();
   }
+
 });
 
 </script>
 
-<section class="reviews" id="reviews">
-  <div class="heading">
-    <h2>Customer Reviews</h2>
-    <p>What Our Customers Say About Us</p>
-  </div>
-
-  <div class="review-grid">
-
-    <div class="review-card">
-      <div class="stars">★★★★★</div>
-      <p>"Excellent furniture design and beautiful finishing."</p>
-      <h3>Customer Review</h3>
-      <span>Interior Design</span>
-    </div>
-
-    <div class="review-card">
-      <div class="stars">★★★★★</div>
-      <p>"Beautiful wardrobe design and smart use of space."</p>
-      <h3>Customer Review</h3>
-      <span>Wardrobe Design</span>
-    </div>
-
-    <div class="review-card">
-      <div class="stars">★★★★★</div>
-      <p>"Very attractive modular kitchen design."</p>
-      <h3>Customer Review</h3>
-      <span>Modular Kitchen</span>
-    </div>
-
-  </div>
-  
-<div class="review-form">
-  <h3>Write Your Review</h3>
-  <p>Share Your Experience With Us</p>
-
-  <form onsubmit="sendReview(event)">
-    <input type="text" id="reviewName"
-      placeholder="Your Name" required>
-
-    <select id="reviewRating" required>
-      <option value="">Select Star Rating</option>
-      <option value="5 Stars">★★★★★ - Excellent</option>
-      <option value="4 Stars">★★★★ - Very Good</option>
-      <option value="3 Stars">★★★ - Good</option>
-      <option value="2 Stars">★★ - Average</option>
-      <option value="1 Star">★ - Needs Improvement</option>
-    </select>
-
-    <textarea id="reviewMessage"
-      placeholder="Write your experience..."
-      required></textarea>
-
-    <button type="submit" class="btn">
-      Submit Review on WhatsApp
-    </button>
-  </form>
-</div>
-
-</section>
-
-<footer style="background:#111;color:white;text-align:center;padding:20px;">
-  © 2026 Ramuchit D Vishwakarma. All Rights Reserved.
-  <p>Mumbai, Maharashtra | Phone: 9819427834</p>
-</footer>
-
 </body>
 </html>
-
