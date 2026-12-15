@@ -473,6 +473,25 @@ function sendEnquiry(event) {
 
   window.open("https://wa.me/919819427834?text=" + message, "_blank");
 }
+  
+function sendReview(event) {
+  event.preventDefault();
+
+  var name = document.getElementById("reviewName").value;
+  var rating = document.getElementById("reviewRating").value;
+  var review = document.getElementById("reviewMessage").value;
+
+  var message = "Customer Review%0A" +
+    "Name: " + encodeURIComponent(name) + "%0A" +
+    "Rating: " + encodeURIComponent(rating) + "%0A" +
+    "Review: " + encodeURIComponent(review);
+
+  window.open(
+    "https://wa.me/919819427834?text=" + message,
+    "_blank"
+  );
+}
+
 </script>
 
 </footer>
