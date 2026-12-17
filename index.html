@@ -4,10 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interior Design, Modular Kitchen, Wardrobe, Furniture and Carpenter Work in Mumbai. Contact Ramuchit D Vishwakarma.">
+<meta name="theme-color" content="#222222">
 
 <title>Ramuchit D Vishwakarma | Interior Design Mumbai</title>
-
-<meta name="description" content="Premium Interior Design, Modular Kitchen, Furniture, Wardrobe and Carpenter Work in Mumbai. Contact Ramuchit D Vishwakarma.">
 
 <style>
 * {
@@ -60,7 +60,7 @@ nav a:hover {
   min-height: 470px;
   background:
     linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.65)),
-    url("images/living-room-interior.webp") center/cover;
+    url("images/living-room-interior.webp") center/cover no-repeat;
   color: white;
   display: flex;
   flex-direction: column;
@@ -137,10 +137,18 @@ section {
 
 .service {
   background: white;
-  padding: 25px;
+  padding: 16px;
   text-align: center;
   border-radius: 8px;
   box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+
+.service img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 12px;
 }
 
 .service h3 {
@@ -165,6 +173,7 @@ section {
   border-radius: 7px;
   height: 250px;
   box-shadow: 0 3px 12px rgba(0,0,0,.12);
+  cursor: pointer;
 }
 
 .project img {
@@ -187,19 +196,11 @@ section {
   padding: 15px;
   background: rgba(0,0,0,.82);
   color: white;
-  transform: translateY(100%);
-  transition: transform .4s ease;
-}
-
-.project:hover .project-info,
-.project:focus-within .project-info {
-  transform: translateY(0);
 }
 
 .project-info h3 {
   color: white;
   font-size: 19px;
-  margin-bottom: 5px;
 }
 
 .project-info p {
@@ -207,7 +208,7 @@ section {
   font-size: 14px;
 }
 
-/* BEFORE AND AFTER SLIDER */
+/* BEFORE AND AFTER */
 
 .before-after {
   background: #f5f5f5;
@@ -230,15 +231,14 @@ section {
   display: block;
 }
 
-.compare-after {
-  position: absolute;
-  inset: 0;
-  clip-path: inset(0 0 0 50%);
-}
-
+.compare-after,
 .compare-before {
   position: absolute;
   inset: 0;
+}
+
+.compare-after {
+  clip-path: inset(0 0 0 50%);
 }
 
 .compare-label {
@@ -249,6 +249,7 @@ section {
   color: white;
   font-weight: bold;
   border-radius: 4px;
+  z-index: 3;
 }
 
 .before-label {
@@ -266,6 +267,7 @@ section {
   height: 100%;
   opacity: 0;
   cursor: ew-resize;
+  z-index: 5;
 }
 
 .slider-line {
@@ -276,6 +278,7 @@ section {
   width: 3px;
   background: white;
   pointer-events: none;
+  z-index: 4;
 }
 
 .slider-handle {
@@ -330,7 +333,9 @@ section {
 
 .contact-box input,
 .contact-box textarea,
-.review-box textarea {
+.review-box input,
+.review-box textarea,
+.review-box select {
   width: 100%;
   padding: 12px;
   margin: 8px 0 15px;
@@ -352,7 +357,17 @@ section {
   font-weight: bold;
 }
 
-/* FLOATING WHATSAPP */
+.contact-details {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.contact-details a {
+  color: #b18a45;
+  text-decoration: none;
+}
+
+/* WHATSAPP */
 
 .whatsapp-float {
   position: fixed;
@@ -389,6 +404,42 @@ footer a {
   color: #d6ad60;
   text-decoration: none;
 }
+
+/* LIGHTBOX */
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0,0,0,.92);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 95%;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+.lightbox button {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 40px;
+  cursor: pointer;
+}
+
+/* MOBILE */
 
 @media(max-width: 650px) {
   header {
@@ -437,18 +488,22 @@ footer a {
     <a href="#about">About</a>
     <a href="#services">Services</a>
     <a href="#projects">Gallery</a>
-    <a href="#before-after">Before & After</a>
+    <a href="#before-after">Before &amp; After</a>
     <a href="#reviews">Reviews</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
 
+<main>
+
 <!-- HOME -->
 
 <section class="hero" id="home">
-  <h1>Interior Design & Furniture Work</h1>
+  <h1>Interior Design &amp; Furniture Work</h1>
   <p>Beautiful Homes | Modern Kitchens | Premium Furniture</p>
-  <a class="btn" href="#contact">Get In Touch</a>
+  <a class="btn" href="#contact">Get Free Consultation</a>
+  <br>
+  <a class="btn" href="tel:+919819427834">Call Now</a>
 </section>
 
 <!-- ABOUT -->
@@ -464,6 +519,7 @@ footer a {
       We provide Interior Design, Modular Kitchen, Wardrobe,
       Wall Unit, Furniture and Carpenter Work in Mumbai.
     </p>
+
     <p>
       Our focus is on functional designs, quality workmanship
       and beautiful spaces for homes and offices.
@@ -472,7 +528,6 @@ footer a {
 </section>
 
 <!-- SERVICES -->
-
 
 <section class="services" id="services">
   <div class="heading">
@@ -483,43 +538,37 @@ footer a {
   <div class="service-grid">
 
     <div class="service">
-      <img src="images/modular-kitchen.webp" alt="Modular Kitchen"
-      style="width:100%;height:180px;object-fit:cover;border-radius:6px;margin-bottom:12px;">
+      <img src="images/modular-kitchen.webp" alt="Modular Kitchen" loading="lazy">
       <h3>Modular Kitchen</h3>
       <p>Modern kitchens with smart storage solutions.</p>
     </div>
 
     <div class="service">
-      <img src="images/wardrobe-design.webp" alt="Wardrobe Design"
-      style="width:100%;height:180px;object-fit:cover;border-radius:6px;margin-bottom:12px;">
+      <img src="images/wardrobe-design.webp" alt="Wardrobe Design" loading="lazy">
       <h3>Wardrobe Design</h3>
       <p>Elegant wardrobes and organized storage.</p>
     </div>
 
     <div class="service">
-      <img src="images/wall-unit-design.webp" alt="TV Wall Unit"
-      style="width:100%;height:180px;object-fit:cover;border-radius:6px;margin-bottom:12px;">
+      <img src="images/wall-unit-design.webp" alt="TV Wall Unit" loading="lazy">
       <h3>TV Wall Unit</h3>
       <p>Stylish TV units and wall furniture.</p>
     </div>
 
     <div class="service">
-      <img src="images/living-room-interior.webp" alt="Living Room"
-      style="width:100%;height:180px;object-fit:cover;border-radius:6px;margin-bottom:12px;">
+      <img src="images/living-room-interior.webp" alt="Living Room" loading="lazy">
       <h3>Living Room</h3>
       <p>Beautiful living spaces and furniture.</p>
     </div>
 
     <div class="service">
-      <img src="images/walk-in-wardrobe.webp" alt="Carpenter Work"
-      style="width:100%;height:180px;object-fit:cover;border-radius:6px;margin-bottom:12px;">
+      <img src="images/walk-in-wardrobe.webp" alt="Carpenter Work" loading="lazy">
       <h3>Carpenter Work</h3>
       <p>Custom furniture and carpentry solutions.</p>
     </div>
 
     <div class="service">
-      <img src="images/living-room-interior.webp" alt="Interior Design"
-      style="width:100%;height:180px;object-fit:cover;border-radius:6px;margin-bottom:12px;">
+      <img src="images/decorative-wall-panel-design.webp" alt="Interior Design" loading="lazy">
       <h3>Interior Design</h3>
       <p>Practical and attractive interior solutions.</p>
     </div>
@@ -532,64 +581,65 @@ footer a {
 <section class="projects" id="projects">
   <div class="heading">
     <h2>Our Design Gallery</h2>
-    <p>Explore Our Interior & Furniture Projects in Mumbai</p>
+    <p>Explore Our Interior &amp; Furniture Projects in Mumbai</p>
   </div>
 
   <div class="grid">
 
-    <div class="project">
-      <img src="images/wall-unit-design.webp" alt="Wall Unit Design">
+    <div class="project" tabindex="0">
+      <img src="images/wall-unit-design.webp" alt="Wall Unit Design" loading="lazy">
       <div class="project-info">
         <h3>Wall Unit Design</h3>
         <p>Stylish TV units and modern wall furniture.</p>
       </div>
     </div>
 
-    <div class="project">
-      <img src="images/wardrobe-design.webp" alt="Modern Wardrobe">
+    <div class="project" tabindex="0">
+      <img src="images/wardrobe-design.webp" alt="Modern Wardrobe" loading="lazy">
       <div class="project-info">
         <h3>Modern Wardrobe</h3>
         <p>Smart storage with elegant wardrobe designs.</p>
       </div>
     </div>
 
-    <div class="project">
-      <img src="images/walk-in-wardrobe.webp" alt="Walk-in Wardrobe">
+    <div class="project" tabindex="0">
+      <img src="images/walk-in-wardrobe.webp" alt="Walk-in Wardrobe" loading="lazy">
       <div class="project-info">
         <h3>Walk-in Wardrobe</h3>
         <p>Premium wardrobe spaces with organized storage.</p>
       </div>
     </div>
 
-    <div class="project">
-      <img src="images/living-room-interior.webp" alt="Living Room">
+    <div class="project" tabindex="0">
+      <img src="images/living-room-interior.webp" alt="Living Room" loading="lazy">
       <div class="project-info">
         <h3>Living Room Interior</h3>
         <p>Beautiful living spaces with modern furniture.</p>
       </div>
     </div>
 
-    <div class="project">
-      <img src="images/modular-kitchen.webp" alt="Modular Kitchen">
+    <div class="project" tabindex="0">
+      <img src="images/modular-kitchen.webp" alt="Modular Kitchen" loading="lazy">
       <div class="project-info">
         <h3>Modular Kitchen</h3>
         <p>Functional kitchens with smart storage solutions.</p>
       </div>
     </div>
 
-    <div class="project">
-  <img src="images/modern-modular-wardrobe.webp" alt="Modern Modular Wardrobe">
-  <div class="project-info">
-    <h3>Modern Modular Wardrobe</h3>
-  </div>
-</div>
+    <div class="project" tabindex="0">
+      <img src="images/modern-modular-wardrobe.webp" alt="Modern Modular Wardrobe" loading="lazy">
+      <div class="project-info">
+        <h3>Modern Modular Wardrobe</h3>
+      </div>
+    </div>
 
-<div class="project">
-  <img src="images/decorative-wall-panel-design.webp" alt="Decorative Wall Panel Design">
-  <div class="project-info">
-    <h3>Decorative Wall Panel Design</h3>
-  </div>
-</div>
+    <div class="project" tabindex="0">
+      <img src="images/decorative-wall-panel-design.webp" alt="Decorative Wall Panel Design" loading="lazy">
+      <div class="project-info">
+        <h3>Decorative Wall Panel Design</h3>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -597,21 +647,18 @@ footer a {
 
 <section class="before-after" id="before-after">
   <div class="heading">
-    <h2>Before & After</h2>
+    <h2>Before &amp; After</h2>
     <p>Move the slider to compare interior designs</p>
   </div>
 
-  <div class="comparison" id="comparison">
+  <div class="comparison">
+
     <div class="compare-before">
-      <img
-        src="images/living-room-interior.webp"
-        alt="Before interior design">
+      <img src="images/living-room-interior.webp" alt="Before interior design">
     </div>
 
     <div class="compare-after" id="compareAfter">
-      <img
-        src="images/wall-unit-design.webp"
-        alt="After interior design">
+      <img src="images/wall-unit-design.webp" alt="After interior design">
     </div>
 
     <span class="compare-label before-label">BEFORE</span>
@@ -628,7 +675,7 @@ footer a {
       min="0"
       max="100"
       value="50"
-      aria-label="Move to compare before and after images">
+      aria-label="Compare before and after images">
   </div>
 
   <p style="text-align:center;margin-top:15px;color:#666;">
@@ -650,7 +697,8 @@ footer a {
       and help others learn about our services.
     </p>
 
-    <form onsubmit="sendReview(event)">
+    <form id="reviewForm">
+
       <label for="reviewName">Your Name</label>
       <input
         id="reviewName"
@@ -658,13 +706,26 @@ footer a {
         placeholder="Enter your name"
         required>
 
+      <label for="reviewRating">Your Rating</label>
+      <select id="reviewRating" required>
+        <option value="">Select Rating</option>
+        <option value="5 Stars">5 Stars</option>
+        <option value="4 Stars">4 Stars</option>
+        <option value="3 Stars">3 Stars</option>
+        <option value="2 Stars">2 Stars</option>
+        <option value="1 Star">1 Star</option>
+      </select>
+
       <label for="reviewMessage">Your Review</label>
       <textarea
         id="reviewMessage"
         placeholder="Write your feedback"
         required></textarea>
 
-      <button class="btn" type="submit">Send Review on WhatsApp</button>
+      <button class="btn" type="submit">
+        Send Review on WhatsApp
+      </button>
+
     </form>
   </div>
 </section>
@@ -678,7 +739,8 @@ footer a {
   </div>
 
   <div class="contact-box">
-    <form onsubmit="sendEnquiry(event)">
+
+    <form id="enquiryForm">
 
       <label for="customerName">Your Name</label>
       <input
@@ -691,7 +753,10 @@ footer a {
       <input
         id="customerPhone"
         type="tel"
-        placeholder="Enter your phone number"
+        inputmode="numeric"
+        pattern="[0-9]{10}"
+        maxlength="10"
+        placeholder="Enter 10-digit phone number"
         required>
 
       <label for="customerService">Required Service</label>
@@ -706,10 +771,13 @@ footer a {
         id="customerMessage"
         placeholder="Tell us about your project"></textarea>
 
-      <button class="btn" type="submit">Send Enquiry on WhatsApp</button>
+      <button class="btn" type="submit">
+        Send Enquiry on WhatsApp
+      </button>
+
     </form>
 
-    <div style="margin-top:25px;text-align:center;">
+    <div class="contact-details">
       <p><strong>RAMUCHIT D VISHWAKARMA</strong></p>
       <p>Mumbai, Maharashtra</p>
       <p>Phone: 9819427834</p>
@@ -717,8 +785,11 @@ footer a {
         <a href="tel:+919819427834">Call Us</a>
       </p>
     </div>
+
   </div>
 </section>
+
+</main>
 
 <!-- FOOTER -->
 
@@ -730,21 +801,42 @@ footer a {
   <p>© 2026 All Rights Reserved.</p>
 </footer>
 
-<!-- FLOATING WHATSAPP BUTTON -->
+<!-- WHATSAPP BUTTON -->
 
 <a
   class="whatsapp-float"
   href="https://wa.me/919819427834?text=Hello%2C%20I%20want%20to%20know%20about%20your%20interior%20design%20services."
   target="_blank"
-  rel="noopener"
+  rel="noopener noreferrer"
   aria-label="Contact us on WhatsApp">
   WhatsApp
 </a>
 
+<!-- IMAGE LIGHTBOX -->
+
+<div class="lightbox" id="lightbox">
+  <button type="button" id="closeLightbox" aria-label="Close">&times;</button>
+  <img id="lightboxImage" src="" alt="Gallery preview">
+</div>
+
 <!-- JAVASCRIPT -->
 
 <script>
-function sendEnquiry(event) {
+
+const whatsappNumber = "919819427834";
+
+function openWhatsApp(message) {
+  const url =
+    "https://wa.me/" + whatsappNumber +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
+/* CUSTOMER ENQUIRY */
+
+document.getElementById("enquiryForm").addEventListener("submit", function(event) {
+
   event.preventDefault();
 
   const name = document.getElementById("customerName").value.trim();
@@ -752,29 +844,41 @@ function sendEnquiry(event) {
   const service = document.getElementById("customerService").value.trim();
   const message = document.getElementById("customerMessage").value.trim();
 
-  const text =
-    "Hello, I want to enquire about your services.%0A" +
-    "Name: " + encodeURIComponent(name) + "%0A" +
-    "Phone: " + encodeURIComponent(phone) + "%0A" +
-    "Service: " + encodeURIComponent(service) + "%0A" +
-    "Message: " + encodeURIComponent(message);
+  if (!/^[0-9]{10}$/.test(phone)) {
+    alert("Please enter a valid 10-digit phone number.");
+    return;
+  }
 
-  window.open("https://wa.me/919819427834?text=" + text, "_blank");
-}
+  const enquiry =
+    "New Customer Enquiry\n" +
+    "Name: " + name + "\n" +
+    "Phone: " + phone + "\n" +
+    "Service: " + service + "\n" +
+    "Message: " + (message || "Not provided");
 
-function sendReview(event) {
+  openWhatsApp(enquiry);
+
+});
+
+/* CUSTOMER REVIEW */
+
+document.getElementById("reviewForm").addEventListener("submit", function(event) {
+
   event.preventDefault();
 
   const name = document.getElementById("reviewName").value.trim();
+  const rating = document.getElementById("reviewRating").value;
   const review = document.getElementById("reviewMessage").value.trim();
 
-  const text =
-    "Customer Feedback%0A" +
-    "Name: " + encodeURIComponent(name) + "%0A" +
-    "Review: " + encodeURIComponent(review);
+  const feedback =
+    "Customer Feedback\n" +
+    "Name: " + name + "\n" +
+    "Rating: " + rating + "\n" +
+    "Review: " + review;
 
-  window.open("https://wa.me/919819427834?text=" + text, "_blank");
-}
+  openWhatsApp(feedback);
+
+});
 
 /* BEFORE AFTER SLIDER */
 
@@ -783,13 +887,64 @@ const compareAfter = document.getElementById("compareAfter");
 const sliderLine = document.getElementById("sliderLine");
 
 compareRange.addEventListener("input", function() {
-  const value = this.value;
+
+  const value = Number(this.value);
 
   compareAfter.style.clipPath =
     "inset(0 0 0 " + value + "%)";
 
   sliderLine.style.left = value + "%";
+
 });
+
+/* GALLERY LIGHTBOX */
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+
+document.querySelectorAll(".project").forEach(function(project) {
+
+  project.addEventListener("click", function() {
+
+    const image = project.querySelector("img");
+
+    lightboxImage.src = image.src;
+    lightboxImage.alt = image.alt;
+
+    lightbox.classList.add("open");
+
+  });
+
+  project.addEventListener("keydown", function(event) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      project.click();
+    }
+  });
+
+});
+
+/* CLOSE LIGHTBOX */
+
+function closeLightbox() {
+  lightbox.classList.remove("open");
+  lightboxImage.src = "";
+}
+
+document.getElementById("closeLightbox").addEventListener("click", closeLightbox);
+
+lightbox.addEventListener("click", function(event) {
+  if (event.target === lightbox) {
+    closeLightbox();
+  }
+});
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closeLightbox();
+  }
+});
+
 </script>
 
 </body>
