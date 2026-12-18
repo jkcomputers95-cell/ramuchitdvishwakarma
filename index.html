@@ -499,6 +499,33 @@ footer a {
   font-weight: bold;
   cursor: pointer;
 }
+  
+.animation-popup {
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  z-index: 9999;
+  background: white;
+  padding: 30px 15px 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+}
+
+.popup-close {
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  border: none;
+  background: transparent;
+  color: #333;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.animation-popup .animation-control {
+  margin: 0;
+}
+
 </style>
 </head>
 
@@ -527,9 +554,17 @@ footer a {
   
 <section class="hero" id="home">
 
+
+<div id="animationPopup" class="animation-popup">
+
+  <button id="closeAnimationPopup" class="popup-close">×</button>
+
   <button id="toggleAnimationBtn" class="animation-control">
     Animation Band Karein
   </button>
+
+</div>
+
 
   <div class="animated-banner" id="animationBox">
     <img src="images/ramuchit-interior-slow-animation.gif.gif"
@@ -1004,5 +1039,11 @@ animationBtn.addEventListener("click", function() {
     animationBtn.textContent = "Animation Chalu Karein";
   }
 });
+  
+document.getElementById("closeAnimationPopup")
+.addEventListener("click", function() {
+  document.getElementById("animationPopup").style.display = "none";
+});
+
 </body>
 </html>
