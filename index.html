@@ -488,6 +488,17 @@ footer a {
   border-radius: 12px;
   box-shadow: 0 5px 25px rgba(0,0,0,0.15);
 }
+  .animation-control {
+  display: block;
+  margin: 15px auto;
+  padding: 12px 25px;
+  background: #c39b5b;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+}
 </style>
 </head>
 
@@ -513,15 +524,26 @@ footer a {
 
 <!-- HOME -->
 
+  
 <section class="hero" id="home">
-  <div class="animated-banner">
-  <img src="images/ramuchit-interior-slow-animation.gif.gif
-       alt="Ramuchit D Vishwakarma Interior Design">
-</div>
- <div class="animated-banner">
-<img src="images/ramuchit-interior-slow-animation.gif.gif"
-alt="Ramuchit D Vishwakarma Interior Design">
-</div>
+
+  <button id="toggleAnimationBtn" class="animation-control">
+    Animation Band Karein
+  </button>
+
+  <div class="animated-banner" id="animationBox">
+    <img src="images/ramuchit-interior-slow-animation.gif.gif"
+         alt="Ramuchit D Vishwakarma Interior Design">
+  </div>
+
+  <h1>Interior Design &amp; Furniture Work</h1>
+  <p>Beautiful Homes | Modern Kitchens | Premium Furniture</p>
+  <a class="btn" href="#contact">Get Free Consultation</a>
+  <br>
+  <a class="btn" href="tel:+919819427834">Call Now</a>
+
+</section>
+
   <h1>Interior Design &amp; Furniture Work</h1>
   <p>Beautiful Homes | Modern Kitchens | Premium Furniture</p>
   <a class="btn" href="#contact">Get Free Consultation</a>
@@ -970,5 +992,17 @@ document.addEventListener("keydown", function(event) {
 
 </script>
 
+  const animationBox = document.getElementById("animationBox");
+const animationBtn = document.getElementById("toggleAnimationBtn");
+
+animationBtn.addEventListener("click", function() {
+  if (animationBox.style.display === "none") {
+    animationBox.style.display = "block";
+    animationBtn.textContent = "Animation Band Karein";
+  } else {
+    animationBox.style.display = "none";
+    animationBtn.textContent = "Animation Chalu Karein";
+  }
+});
 </body>
 </html>
